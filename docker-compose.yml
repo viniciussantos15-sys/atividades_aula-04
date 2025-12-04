@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: app-loja-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: Admin
+      POSTGRES_PASSWORD: Vh908070
+      POSTGRES_DB: loja
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
+    driver: local
